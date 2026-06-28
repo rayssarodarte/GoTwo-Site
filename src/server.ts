@@ -70,7 +70,7 @@ app.get("/listar", async (req, res) => {
 });
 
 /**
- * 🚀 START SERVER
+ *  START SERVER
  */
 app.listen(3000, () => {
   console.log("Servidor rodando em http://localhost:3000");

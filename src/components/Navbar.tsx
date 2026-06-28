@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <header className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-black/70 border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+    <header className="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-black/70 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
 
+        {/* Logo */}
         <div className="flex items-center">
           <Image
             src="/images/logotipo.png"
@@ -17,42 +19,52 @@ export default function Navbar() {
           />
         </div>
 
-        <nav className="hidden lg:flex items-center gap-10 text-sm text-white">
-          <a href="#como-funciona" className="hover:text-red-500 transition">
+        {/* Menu */}
+        <nav className="hidden items-center gap-10 text-sm text-white lg:flex">
+          <a
+            href="#como-funciona"
+            className="transition hover:text-red-500"
+          >
             Como funciona
           </a>
 
-          <a href="#recursos" className="hover:text-red-500 transition">
+          <a
+            href="#recursos"
+            className="transition hover:text-red-500"
+          >
             Recursos
           </a>
 
-          <a href="#privacidade" className="hover:text-red-500 transition">
+          <a
+            href="#privacidade"
+            className="transition hover:text-red-500"
+          >
             Privacidade
           </a>
 
-          <a href="#quem-somos" className="hover:text-red-500 transition">
+          <a
+            href="#quem-somos"
+            className="transition hover:text-red-500"
+          >
             Quem somos
           </a>
 
-          <a href="#contato" className="hover:text-red-500 transition">
+          <Link
+            href="/contato"
+            className="transition hover:text-red-500"
+          >
             Contato
-          </a>
+          </Link>
         </nav>
 
-        <button className="hidden md:flex items-center justify-center
-         bg-red-600 hover:bg-red-700 transition px-6 py-3 rounded-xl
-          text-sm font-medium text-white">
-  
-  <a
-  href="#waitlist"
-  className="hidden md:flex items-center justify-center rounded-xl 
-  bg-red-600 px-4 py-2 text-sm font-medium text-white transition-all
-   duration-300 hover:scale-105 hover:bg-red-700"
->
-  Quero me inscrever
-</a>
+        {/* Botão */}
+        <a
+          href="#waitlist"
+          className="hidden rounded-xl bg-red-600 px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:scale-105 hover:bg-red-700 md:flex items-center justify-center"
+        >
+          Quero me inscrever
+        </a>
 
-        </button>
       </div>
     </header>
   );
