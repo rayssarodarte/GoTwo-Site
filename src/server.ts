@@ -5,14 +5,16 @@ import { db } from "./database";
 const app = express();
 
 /**
- * 🔓 Libera frontend (CORS)
+ * 🔓 Libera o acesso do frontend
  */
-app.use(cors({
-  origin: "*",
-}));
+app.use(
+  cors({
+    origin: "*",
+  })
+);
 
 /**
- * 🔧 Permite JSON
+ * 🔧 Permite receber JSON
  */
 app.use(express.json());
 
@@ -24,7 +26,7 @@ app.get("/", (req, res) => {
 });
 
 /**
- * 📩 SALVAR PRÉ-CADASTRO
+ * 📩 Salvar pré-cadastro
  */
 app.post("/pre-cadastro", async (req, res) => {
   try {
@@ -32,7 +34,7 @@ app.post("/pre-cadastro", async (req, res) => {
 
     if (!nome || !email) {
       return res.status(400).json({
-        message: "Nome e email são obrigatórios",
+        message: "Nome e e-mail são obrigatórios.",
       });
     }
 
@@ -41,37 +43,41 @@ app.post("/pre-cadastro", async (req, res) => {
       [nome, email]
     );
 
-    return res.json({
+    return res.status(200).json({
       message: "Pré-cadastro salvo com sucesso!",
     });
-
   } catch (error) {
-    console.error("Erro no /pre-cadastro:", error);
+    console.error("Erro ao salvar pré-cadastro:", error);
 
     return res.status(500).json({
-      message: "Erro interno no servidor",
+      message: "Erro interno do servidor.",
     });
   }
 });
 
 /**
- * 📊 LISTAR PRÉ-CADASTROS (NOVO)
+ * 📋 Listar pré-cadastros
  */
 app.get("/listar", async (req, res) => {
   try {
     const [rows] = await db.query("SELECT * FROM precadastro");
-    return res.json(rows);
+
+    return res.status(200).json(rows);
   } catch (error) {
-    console.error("Erro ao listar:", error);
+    console.error("Erro ao listar pré-cadastros:", error);
+
     return res.status(500).json({
-      message: "Erro ao buscar dados",
+      message: "Erro ao buscar dados.",
     });
   }
 });
 
 /**
- *  START SERVER
+ * 🚀 Inicializa o servidor
+ * Compatível com localhost e Render
  */
-app.listen(3000, () => {
-  console.log("Servidor rodando em http://localhost:3000");
+const PORT = Number(process.env.PORT) || 3000;
+
+app.listen(PORT, () => {
+  console.log(`🚀 Servidor rodando na porta ${PORT}`);
 });
